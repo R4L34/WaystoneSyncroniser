@@ -1,7 +1,6 @@
 package com.r4l.waystone_tweaks;
 
 
-import com.r4l.waystone_tweaks.network.PacketHandler;
 import com.r4l.waystone_tweaks.proxy.CommonProxy;
 import com.r4l.waystone_tweaks.reference.Reference;
 
@@ -16,26 +15,24 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 @Mod(modid = Reference.MODID, name = Reference.NAME, version = Reference.VERSION, dependencies = Reference.DEPENDENCY, acceptedMinecraftVersions = Reference.ACCEPTED_MINECRAFT_VERSION)
 public class Main {
 
-	
 	@Instance
 	public static Main inctance;
-	
+
 	@SidedProxy(clientSide = Reference.CLIENT, serverSide = Reference.COMMON)
 	public static CommonProxy proxy;
 
-	
-	//Event Handlers
 	@EventHandler
-	public static void preInit (FMLPreInitializationEvent event) {
+	public void preInit(FMLPreInitializationEvent event) {
+		proxy.preInit(event);
 	}
-	
+
 	@EventHandler
-	public static void init (FMLInitializationEvent event) {
-		PacketHandler.init();
+	public void init(FMLInitializationEvent event) {
+		proxy.init(event);
 	}
-	
+
 	@EventHandler
-	public static void postInit (FMLPostInitializationEvent event) {
-		proxy.subscribeHandler();
+	public void postInit(FMLPostInitializationEvent event) {
+		proxy.postInit(event);
 	}
 }

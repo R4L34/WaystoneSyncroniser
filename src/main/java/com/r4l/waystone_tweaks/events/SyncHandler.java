@@ -4,8 +4,6 @@ import com.r4l.waystone_tweaks.WorldWaystones;
 import com.r4l.waystone_tweaks.network.PacketHandler;
 import com.r4l.waystone_tweaks.network.message.WorldWaystonesMessage;
 
-import net.blay09.mods.waystones.PlayerWaystoneData;
-import net.blay09.mods.waystones.util.WaystoneEntry;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;

@@ -1,5 +1,35 @@
 package com.r4l.waystone_tweaks.proxy;
 
-public class ClientProxy extends CommonProxy{
+import com.r4l.waystone_tweaks.events.DeleteButtonFix;
+import com.r4l.waystone_tweaks.events.GuiHandler;
+import com.r4l.waystone_tweaks.events.WaystoneActivated;
 
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+
+public class ClientProxy extends CommonProxy {
+
+	@Override
+	public void preInit(FMLPreInitializationEvent event) {
+		super.preInit(event);
+	}
+
+	@Override
+	public void init(FMLInitializationEvent event) {
+		super.init(event);
+	}
+
+	@Override
+	public void postInit(FMLPostInitializationEvent event) {
+		super.postInit(event);
+		if (!Loader.isModLoaded("waystone_organiser")) {
+            MinecraftForge.EVENT_BUS.register(new DeleteButtonFix());
+        }
+		
+        MinecraftForge.EVENT_BUS.register(new GuiHandler());
+        MinecraftForge.EVENT_BUS.register(WaystoneActivated.class);
+	}
 }

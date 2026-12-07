@@ -1,14 +1,14 @@
 [
 {
-  "modid": "examplemod",
-  "name": "Example Mod",
-  "description": "Example placeholder mod.",
-  "version": "${version}",
-  "mcversion": "${mcversion}",
+  "modid": "waystone_tweaks",
+  "name": "Waystone Syncroniser",
+  "description": "Introduces a synchronization system for Waystones, allowing players to sync and share discovered waystones across multiplayer servers or teams.",
+  "version": "0.2",
+  "mcversion": "1.12.2",
   "url": "",
   "updateUrl": "",
-  "authorList": ["ExampleDude"],
-  "credits": "The Forge and FML guys, for making this example",
+  "authorList": ["R4L_34"],
+  "credits": "R4L_34 for making this awesome mod!",
   "logoFile": "",
   "screenshots": [],
   "dependencies": []
