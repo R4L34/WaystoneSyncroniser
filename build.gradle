@@ -31,9 +31,7 @@ repositories {
 
 sourceSets {
     main {
-        resources {
-            srcDir 'src/main/resources'
-        }
+        output.resourcesDir = java.outputDir
     }
 }
 
